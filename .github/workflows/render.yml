@@ -1,0 +1,50 @@
+name: Render 20s AI Future Video
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate Gemini TTS voiceover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-gemini-audio.mjs
+
+      - name: Ensure HyperFrames browser
+        run: npx --yes hyperframes browser ensure
+
+      - name: Check HyperFrames composition
+        run: npx --yes hyperframes check --json
+
+      - name: Render 20s MP4 in cloud
+        run: npx --yes hyperframes render --out out/ai-future-20s.mp4
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-future-20s-video
+          path: out/ai-future-20s.mp4
+          retention-days: 14

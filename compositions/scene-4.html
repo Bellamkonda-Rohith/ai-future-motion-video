@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, #15223d 0%, #05070e 72%);
+      color: #f8fafc;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .s4-stage {
+      width: 1480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 38px;
+    }
+    .s4-emblem {
+      position: relative;
+      width: 320px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s4-circle {
+      position: absolute;
+      width: 148px;
+      height: 148px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+    .s4-human {
+      border: 3px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+    }
+    .s4-ai {
+      border: 3px solid #a78bfa;
+      background: rgba(167, 139, 250, 0.14);
+      color: #ede9fe;
+    }
+    .s4-title {
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 1320px;
+    }
+    .s4-accent {
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .s4-sub {
+      font-size: 34px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4" data-width="1920" data-height="1080">
+    <div id="s4-stage" class="s4-stage">
+      <div class="s4-emblem">
+        <div id="s4-human" class="s4-circle s4-human">HUMAN</div>
+        <div id="s4-ai" class="s4-circle s4-ai">AI</div>
+      </div>
+
+      <h2 id="s4-title" class="s4-title">
+        Not AI Replacing Us.<br />
+        <span class="s4-accent">What We Build Together.</span>
+      </h2>
+
+      <p id="s4-sub" class="s4-sub">
+        Human imagination × machine intelligence.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s4-stage",
+      { x: 900, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" },
+      0
+    )
+      .fromTo(
+        "#s4-human",
+        { x: -140, opacity: 0 },
+        { x: -46, opacity: 1, duration: 0.8, ease: "power3.out" },
+        0.35
+      )
+      .fromTo(
+        "#s4-ai",
+        { x: 140, opacity: 0 },
+        { x: 46, opacity: 1, duration: 0.8, ease: "power3.out" },
+        0.35
+      )
+      .fromTo(
+        "#s4-title",
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: "power4.out" },
+        0.85
+      )
+      .fromTo(
+        "#s4-sub",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
+        1.45
+      )
+      .fromTo(
+        "#s4-stage",
+        { scale: 1 },
+        { scale: 1.03, duration: 2.2, ease: "power1.out" },
+        2.0
+      );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-4"] = tl;
+  </script>
+</template>

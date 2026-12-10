@@ -1,0 +1,133 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 40%, #1a1640 0%, #05070e 72%);
+      color: #f8fafc;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .s3-stage {
+      width: 1520px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .s3-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .s3-eyebrow {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #a78bfa;
+    }
+    .s3-title {
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .s3-desc {
+      font-size: 32px;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+    .s3-pills {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .s3-pill {
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      font-size: 24px;
+      font-weight: 600;
+      color: #e0e7ff;
+    }
+    .s3-visual {
+      width: 560px;
+      height: 560px;
+      border-radius: 32px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3" data-width="1920" data-height="1080">
+    <div id="s3-stage" class="s3-stage">
+      <div class="s3-copy">
+        <div class="s3-eyebrow">DISCOVERY &amp; SCALE</div>
+        <h2 class="s3-title">Breakthroughs at Planetary Scale</h2>
+        <p class="s3-desc">
+          Personalized education for every student, climate modeling, and scientific research once thought impossible.
+        </p>
+        <div class="s3-pills">
+          <div id="s3-p1" class="s3-pill">Personalized Tutors</div>
+          <div id="s3-p2" class="s3-pill">Clean Energy</div>
+          <div id="s3-p3" class="s3-pill">Open Science</div>
+        </div>
+      </div>
+
+      <div class="s3-visual">
+        <svg id="s3-net" width="460" height="460" viewBox="0 0 460 460" fill="none">
+          <line id="s3-l1" x1="230" y1="230" x2="100" y2="110" stroke="#38bdf8" stroke-width="3" stroke-dasharray="200" stroke-dashoffset="200" />
+          <line id="s3-l2" x1="230" y1="230" x2="360" y2="120" stroke="#818cf8" stroke-width="3" stroke-dasharray="200" stroke-dashoffset="200" />
+          <line id="s3-l3" x1="230" y1="230" x2="370" y2="330" stroke="#c084fc" stroke-width="3" stroke-dasharray="200" stroke-dashoffset="200" />
+          <line id="s3-l4" x1="230" y1="230" x2="110" y2="350" stroke="#38bdf8" stroke-width="3" stroke-dasharray="200" stroke-dashoffset="200" />
+          <circle id="s3-n0" cx="230" cy="230" r="28" fill="#818cf8" />
+          <circle id="s3-n1" cx="100" cy="110" r="18" fill="#38bdf8" />
+          <circle id="s3-n2" cx="360" cy="120" r="18" fill="#a78bfa" />
+          <circle id="s3-n3" cx="370" cy="330" r="18" fill="#c084fc" />
+          <circle id="s3-n4" cx="110" cy="350" r="18" fill="#38bdf8" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s3-stage",
+      { x: 900, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" },
+      0
+    )
+      .fromTo("#s3-l1", { strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0.45)
+      .fromTo("#s3-l2", { strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0.65)
+      .fromTo("#s3-l3", { strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0.85)
+      .fromTo("#s3-l4", { strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 1.05)
+      .fromTo("#s3-p1", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.7)
+      .fromTo("#s3-p2", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.95)
+      .fromTo("#s3-p3", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.2)
+      .fromTo(
+        "#s3-net",
+        { scale: 0.96 },
+        { scale: 1.04, duration: 2.4, ease: "power1.inOut" },
+        1.4
+      )
+      .fromTo(
+        "#s3-stage",
+        { x: 0, opacity: 1 },
+        { x: -1200, opacity: 0, duration: 0.45, ease: "power4.in" },
+        4.55
+      );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-3"] = tl;
+  </script>
+</template>
