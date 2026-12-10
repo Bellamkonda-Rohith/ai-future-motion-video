@@ -9,6 +9,7 @@
     "render": "npx hyperframes render --out out/ai-future-20s.mp4"
   },
   "dependencies": {
-    "@google/genai": "latest"
+    "@google/genai": "latest",
+    "gsap": "^3.12.5"
   }
 }

@@ -21,23 +21,23 @@
     }
     .s4-emblem {
       position: relative;
-      width: 320px;
-      height: 160px;
+      width: 420px;
+      height: 168px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .s4-circle {
       position: absolute;
-      width: 148px;
-      height: 148px;
+      width: 156px;
+      height: 156px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
     }
     .s4-human {
       border: 3px solid #38bdf8;
@@ -97,14 +97,14 @@
     )
       .fromTo(
         "#s4-human",
-        { x: -140, opacity: 0 },
-        { x: -46, opacity: 1, duration: 0.8, ease: "power3.out" },
+        { x: -200, opacity: 0 },
+        { x: -96, opacity: 1, duration: 0.8, ease: "power3.out" },
         0.35
       )
       .fromTo(
         "#s4-ai",
-        { x: 140, opacity: 0 },
-        { x: 46, opacity: 1, duration: 0.8, ease: "power3.out" },
+        { x: 200, opacity: 0 },
+        { x: 96, opacity: 1, duration: 0.8, ease: "power3.out" },
         0.35
       )
       .fromTo(
@@ -122,7 +122,7 @@
       .fromTo(
         "#s4-stage",
         { scale: 1 },
-        { scale: 1.03, duration: 2.2, ease: "power1.out" },
+        { scale: 1.03, duration: 2.2, ease: "power1.out", immediateRender: false },
         2.0
       );
 
