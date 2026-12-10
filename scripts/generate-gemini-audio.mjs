@@ -40,11 +40,11 @@ function wrapPcmAsWav(pcmBuffer, sampleRate = 24000, channels = 1, bitsPerSample
 async function main() {
   const ai = new GoogleGenAI({ apiKey });
   const interaction = await ai.interactions.create({
-    model: "gemini-2.5-flash-preview-tts",
+    model: "gemini-3.8-flash-tts",
     input: `Read in a clear, inspiring, confident documentary voiceover pace (around 18-19 seconds total): ${SCRIPT}`,
     response_modalities: ["audio"],
     generation_config: {
-      speech_config: [{ voice: "achernar", language: "en-US" }]
+      speech_config: [{ voice: "Kore", language: "en-US" }]
     }
   });
 
