@@ -3,152 +3,97 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #030612;
-      color: #f8fafc;
+      background: #f1e6d0;
+      color: #14213d;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
-    .s4-wrap {
+    .s4-split {
       position: absolute;
       inset: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
     .s4-left {
-      position: relative;
-      background: radial-gradient(circle at 30% 50%, #0e1d42 0%, #050814 80%);
+      background: #14213d;
+      color: #fbf7ee;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 100px;
-      border-right: 4px solid #38bdf8;
-    }
-    .s4-right {
-      position: relative;
-      background: radial-gradient(circle at 60% 50%, #1c1342 0%, #040712 80%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .s4-canvas {
-      position: absolute;
-      inset: 0;
-      width: 960px;
-      height: 1080px;
+      padding: 0 110px;
+      border-right: 10px solid #f2c230;
     }
     .s4-kicker {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      color: #38bdf8;
-      margin-bottom: 16px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #f2c230;
+      margin-bottom: 18px;
     }
     .s4-title {
-      font-size: 108px;
+      font-size: 110px;
       font-weight: 900;
       line-height: 0.98;
-      letter-spacing: -0.04em;
+      text-transform: uppercase;
     }
-    .s4-eq {
+    .s4-right {
+      background-color: #f1e6d0;
+      background-image: radial-gradient(rgba(20, 33, 61, 0.16) 2px, transparent 2px);
+      background-size: 24px 24px;
       display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      height: 70px;
-      margin-top: 36px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
-    .s4-bar {
-      width: 14px;
-      height: 70px;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #38bdf8, #818cf8);
-      transform-origin: bottom center;
-    }
-    .s4-slot-box {
+    .s4-slot {
       position: relative;
       width: 680px;
-      height: 160px;
+      height: 180px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .s4-verb {
+    .s4-strip {
       position: absolute;
-      font-size: 112px;
+      padding: 26px 56px;
+      font-size: 86px;
       font-weight: 900;
-      letter-spacing: -0.03em;
-      color: #f8fafc;
-      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.9);
+      text-transform: uppercase;
+      border: 4px solid #14213d;
+      box-shadow: 10px 12px 0 #14213d;
     }
   </style>
 
-  <div id="root" data-composition-id="scene-4" data-motion-blur="on" data-width="1920" data-height="1080">
-    <div id="s4-wrap" class="s4-wrap">
+  <div id="root" data-composition-id="scene-4" data-width="1920" data-height="1080">
+    <div id="s4-split" class="s4-split">
       <div class="s4-left">
         <div class="s4-kicker">RAW IDEAS INTO</div>
         <div class="s4-title">REALITY.</div>
-        <div id="s4-eq" class="s4-eq"></div>
       </div>
       <div class="s4-right">
-        <canvas id="s4-canvas" class="s4-canvas" width="960" height="1080"></canvas>
-        <div class="s4-slot-box">
-          <div id="s4-v1" class="s4-verb">SOFTWARE</div>
-          <div id="s4-v2" class="s4-verb">MEDICINE</div>
-          <div id="s4-v3" class="s4-verb">DESIGN</div>
-          <div id="s4-v4" class="s4-verb" style="color: #38bdf8;">SCIENCE</div>
+        <div class="s4-slot">
+          <div id="s4-v1" class="s4-strip" style="background: #fbf7ee; color: #14213d;">SOFTWARE</div>
+          <div id="s4-v2" class="s4-strip" style="background: #f2c230; color: #14213d;">MEDICINE</div>
+          <div id="s4-v3" class="s4-strip" style="background: #b8312a; color: #fbf7ee;">DESIGN</div>
+          <div id="s4-v4" class="s4-strip" style="background: #14213d; color: #fbf7ee;">SCIENCE</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const eq = document.getElementById("s4-eq");
-    const bars = Array.from({ length: 16 }, (_, i) => {
-      const b = document.createElement("div");
-      b.className = "s4-bar";
-      eq.appendChild(b);
-      return b;
-    });
+    const tl = gsap.timeline({ paused: true });
 
-    const canvas = document.getElementById("s4-canvas");
-    const ctx = canvas.getContext("2d");
+    tl.fromTo("#s4-split", { x: 1920 }, { x: 0, duration: 0.28, ease: "steps(5)" }, 0)
+      .fromTo("#s4-v1", { opacity: 0, rotation: -8, y: 40 }, { opacity: 1, rotation: -2, y: 0, duration: 0.15, ease: "steps(3)" }, 0.3)
+      .fromTo("#s4-v1", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "steps(2)", immediateRender: false }, 0.85)
+      .fromTo("#s4-v2", { opacity: 0, rotation: 8, y: 40 }, { opacity: 1, rotation: 2, y: 0, duration: 0.15, ease: "steps(3)" }, 0.96)
+      .fromTo("#s4-v2", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "steps(2)", immediateRender: false }, 1.52)
+      .fromTo("#s4-v3", { opacity: 0, rotation: -8, y: 40 }, { opacity: 1, rotation: -1.5, y: 0, duration: 0.15, ease: "steps(3)" }, 1.64)
+      .fromTo("#s4-v3", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "steps(2)", immediateRender: false }, 2.2)
+      .fromTo("#s4-v4", { opacity: 0, scale: 1.3, rotation: 6 }, { opacity: 1, scale: 1, rotation: 1.5, duration: 0.2, ease: "steps(4)" }, 2.32)
+      .fromTo("#s4-split", { y: 0 }, { y: 1080, duration: 0.28, ease: "steps(5)", immediateRender: false }, 3.32);
 
-    function drawMatrix(t) {
-      ctx.clearRect(0, 0, 960, 1080);
-      const offset = (t * 140) % 60;
-      for (let x = 30; x < 960; x += 60) {
-        for (let y = -60 + offset; y < 1080; y += 60) {
-          const pulse = 0.25 + 0.35 * Math.sin(t * 4 + x * 0.01 + y * 0.01);
-          ctx.fillStyle = `rgba(129,140,248,${pulse.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      for (let i = 0; i < bars.length; i++) {
-        const s = 0.2 + 0.8 * Math.abs(Math.sin(t * 7.5 + i * 0.55));
-        bars[i].style.transform = `scaleY(${s.toFixed(3)})`;
-      }
-    }
-
-    const tl = gsap.timeline({
-      paused: true,
-      onUpdate() {
-        drawMatrix(this.time());
-      }
-    });
-
-    tl.fromTo("#s4-wrap", { y: 1080, filter: "blur(14px)" }, { y: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0)
-      .fromTo("#s4-v1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 0.3)
-      .fromTo("#s4-v1", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.12, ease: "power3.in", immediateRender: false }, 0.82)
-      .fromTo("#s4-v2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 0.96)
-      .fromTo("#s4-v2", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.12, ease: "power3.in", immediateRender: false }, 1.50)
-      .fromTo("#s4-v3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 1.64)
-      .fromTo("#s4-v3", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.12, ease: "power3.in", immediateRender: false }, 2.18)
-      .fromTo("#s4-v4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(1.4)" }, 2.32)
-      .fromTo("#s4-wrap", { scale: 1, opacity: 1 }, { scale: 2.1, opacity: 0, duration: 0.3, ease: "power4.in", immediateRender: false }, 3.3);
-
-    drawMatrix(0);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-4"] = tl;
   </script>

@@ -3,125 +3,104 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #030612;
-      color: #f8fafc;
+      background: #14213d;
+      color: #14213d;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
-    .s3-wrap {
+    .s3-desk {
       position: absolute;
       inset: 0;
-      overflow: hidden;
-      background: radial-gradient(circle at 72% 50%, #2a1142 0%, #060814 70%);
+      background-color: #14213d;
+      background-image: radial-gradient(rgba(241, 230, 208, 0.14) 2px, transparent 2px);
+      background-size: 26px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .s3-canvas {
-      position: absolute;
-      inset: 0;
-      width: 1920px;
-      height: 1080px;
+    .s3-sheet {
+      width: 1500px;
+      height: 700px;
+      background: #fbf7ee;
+      border: 5px solid #14213d;
+      box-shadow: 18px 20px 0 #b8312a;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      padding: 64px;
+      gap: 48px;
+      align-items: center;
     }
-    .s3-hud {
-      position: absolute;
-      inset: 0;
+    .s3-copy {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 0 150px;
-      gap: 18px;
+      gap: 24px;
     }
-    .s3-tag {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      color: #f472b6;
-      text-transform: uppercase;
-    }
-    .s3-big {
-      font-size: 122px;
+    .s3-kicker {
+      align-self: flex-start;
+      background: #b8312a;
+      color: #fbf7ee;
+      padding: 8px 22px;
+      font-size: 28px;
       font-weight: 900;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
+      letter-spacing: 0.12em;
+    }
+    .s3-title {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.02;
       text-transform: uppercase;
-      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.9);
     }
     .s3-hi {
       display: inline-block;
-      padding: 2px 18px;
-      background: linear-gradient(90deg, #db2777, #7c3aed);
-      border-radius: 12px;
+      background: #f2c230;
+      padding: 4px 16px;
     }
     .s3-sub {
-      font-size: 40px;
-      font-weight: 600;
-      color: #e2e8f0;
+      font-size: 34px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .s3-cutout {
+      background: #f1e6d0;
+      border: 4px dashed #14213d;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
   </style>
 
-  <div id="root" data-composition-id="scene-3" data-motion-blur="on" data-width="1920" data-height="1080">
-    <div id="s3-wrap" class="s3-wrap">
-      <canvas id="s3-canvas" class="s3-canvas" width="1920" height="1080"></canvas>
-      <div class="s3-hud">
-        <div id="s3-tag" class="s3-tag">02 // BIOTECH &amp; MEDICINE</div>
-        <div id="s3-big" class="s3-big">NEW CURES<br /><span id="s3-hi" class="s3-hi">IN DAYS.</span></div>
-        <div id="s3-sub" class="s3-sub">Unlocking biology that once took decades.</div>
+  <div id="root" data-composition-id="scene-3" data-width="1920" data-height="1080">
+    <div id="s3-desk" class="s3-desk">
+      <div id="s3-sheet" class="s3-sheet">
+        <div class="s3-copy">
+          <div id="s3-kicker" class="s3-kicker">BIOTECH &amp; MEDICINE</div>
+          <div id="s3-title" class="s3-title">
+            NEW CURES<br /><span id="s3-hi" class="s3-hi">IN DAYS.</span>
+          </div>
+          <div id="s3-sub" class="s3-sub">Protein folding &amp; drug discovery accelerated by years.</div>
+        </div>
+        <div class="s3-cutout">
+          <svg width="380" height="440" viewBox="0 0 380 440" fill="none">
+            <path d="M110 40 C260 110, 120 200, 270 270 C140 330, 240 380, 120 410" stroke="#14213d" stroke-width="12" stroke-linecap="round" />
+            <path d="M270 40 C120 110, 260 200, 110 270 C240 330, 140 380, 260 410" stroke="#b8312a" stroke-width="12" stroke-linecap="round" />
+            <circle id="s3-ring" cx="190" cy="220" r="155" stroke="#f2c230" stroke-width="10" stroke-dasharray="980" stroke-dashoffset="980" />
+          </svg>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("s3-canvas");
-    const ctx = canvas.getContext("2d");
+    const tl = gsap.timeline({ paused: true });
 
-    function drawHelix(t) {
-      ctx.clearRect(0, 0, 1920, 1080);
-      const cx = 1460;
-      const amp = 150;
-      const pairs = 20;
+    tl.fromTo("#s3-desk", { y: 1080 }, { y: 0, duration: 0.28, ease: "steps(5)" }, 0)
+      .fromTo("#s3-sheet", { rotation: -4, scale: 0.92 }, { rotation: 0.8, scale: 1, duration: 0.3, ease: "steps(4)" }, 0.15)
+      .fromTo("#s3-hi", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "steps(5)" }, 0.55)
+      .fromTo("#s3-ring", { strokeDashoffset: 980 }, { strokeDashoffset: 0, duration: 0.55, ease: "steps(8)" }, 0.85)
+      .fromTo("#s3-desk", { x: 0 }, { x: -1920, duration: 0.28, ease: "steps(5)", immediateRender: false }, 3.12);
 
-      for (let i = 0; i < pairs; i++) {
-        const y = 120 + i * 44;
-        const phase = i * 0.45 + t * 2.8;
-        const x1 = cx + Math.sin(phase) * amp;
-        const x2 = cx - Math.sin(phase) * amp;
-        const depth = (Math.cos(phase) + 1) * 0.5;
-
-        // Rung
-        ctx.strokeStyle = `rgba(192,132,252,${(0.2 + depth * 0.45).toFixed(3)})`;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(x1, y);
-        ctx.lineTo(x2, y);
-        ctx.stroke();
-
-        // Strand nodes
-        ctx.fillStyle = "#38bdf8";
-        ctx.beginPath();
-        ctx.arc(x1, y, 7 + depth * 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#f472b6";
-        ctx.beginPath();
-        ctx.arc(x2, y, 7 + (1 - depth) * 6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    const tl = gsap.timeline({
-      paused: true,
-      onUpdate() {
-        drawHelix(this.time());
-      }
-    });
-
-    tl.fromTo("#s3-wrap", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(85% at 50% 50%)", duration: 0.34, ease: "power4.out" }, 0)
-      .fromTo("#s3-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.25)
-      .fromTo("#s3-big", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power4.out" }, 0.35)
-      .fromTo("#s3-hi", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" }, 0.55)
-      .fromTo("#s3-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0.75)
-      .fromTo("#s3-wrap", { y: 0, filter: "blur(0px)" }, { y: -1080, filter: "blur(14px)", duration: 0.26, ease: "power4.in", immediateRender: false }, 3.14);
-
-    drawHelix(0);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-3"] = tl;
   </script>
