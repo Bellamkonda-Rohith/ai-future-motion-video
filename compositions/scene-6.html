@@ -3,7 +3,7 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #03050a;
+      background: #030612;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
@@ -12,19 +12,13 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #1c1b4b 0%, #030612 72%);
     }
-    .s6-bg {
-      position: absolute;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
-      object-fit: cover;
-      filter: brightness(0.62) contrast(1.15);
-    }
-    .s6-vignette {
+    .s6-canvas {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(3, 5, 10, 0.1) 0%, rgba(3, 5, 10, 0.82) 85%);
+      width: 1920px;
+      height: 1080px;
     }
     .s6-hud {
       position: absolute;
@@ -59,8 +53,7 @@
 
   <div id="root" data-composition-id="scene-6" data-motion-blur="on" data-width="1920" data-height="1080">
     <div id="s6-wrap" class="s6-wrap">
-      <img id="s6-bg" class="s6-bg" src="assets/plate-5.jpg" alt="" />
-      <div class="s6-vignette"></div>
+      <canvas id="s6-canvas" class="s6-canvas" width="1920" height="1080"></canvas>
       <div class="s6-hud">
         <div id="s6-top" class="s6-top">AI WON’T REPLACE US.</div>
         <div id="s6-main" class="s6-main">IT’S WHAT WE BUILD<br />TOGETHER.</div>
@@ -69,13 +62,38 @@
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const canvas = document.getElementById("s6-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawVortex(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      const cx = 960;
+      const cy = 540;
+      const count = 64;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2 + t * 0.7;
+        const radius = 320 + Math.sin(t * 2 + i * 0.4) * 60;
+        const x = cx + Math.cos(angle) * radius * 1.45;
+        const y = cy + Math.sin(angle) * radius * 0.9;
+        ctx.fillStyle = i % 2 === 0 ? "rgba(56,189,248,0.55)" : "rgba(192,132,252,0.55)";
+        ctx.beginPath();
+        ctx.arc(x, y, 4 + (i % 4), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const tl = gsap.timeline({
+      paused: true,
+      onUpdate() {
+        drawVortex(this.time());
+      }
+    });
 
     tl.fromTo("#s6-wrap", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power3.out" }, 0)
-      .fromTo("#s6-bg", { scale: 1.0 }, { scale: 1.12, duration: 2.9, ease: "power1.out" }, 0)
       .fromTo("#s6-top", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.15)
       .fromTo("#s6-main", { scale: 1.18, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 0.72);
 
+    drawVortex(0);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-6"] = tl;
   </script>

@@ -3,7 +3,7 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #03050a;
+      background: #030612;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
@@ -12,14 +12,13 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background: linear-gradient(180deg, #040818 0%, #091533 60%, #030612 100%);
     }
-    .s2-bg {
+    .s2-canvas {
       position: absolute;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
-      object-fit: cover;
-      filter: brightness(0.55) contrast(1.2);
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
     }
     .s2-scan {
       position: absolute;
@@ -29,25 +28,30 @@
       background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, transparent);
       box-shadow: 0 0 36px #38bdf8;
     }
-    .s2-hud {
+    .s2-layout {
       position: absolute;
       inset: 0;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      padding: 0 130px;
+      gap: 60px;
+    }
+    .s2-hud {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      justify-content: center;
-      padding: 0 150px;
-      gap: 16px;
+      gap: 18px;
     }
     .s2-tag {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: 0.22em;
       color: #38bdf8;
       text-transform: uppercase;
     }
     .s2-big {
-      font-size: 132px;
+      font-size: 122px;
       font-weight: 900;
       line-height: 0.96;
       letter-spacing: -0.04em;
@@ -55,36 +59,108 @@
       text-shadow: 0 12px 44px rgba(0, 0, 0, 0.9);
     }
     .s2-sub {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 600;
       color: #cbd5e1;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    }
+    .s2-term {
+      background: rgba(9, 14, 30, 0.88);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 24px 80px rgba(56, 189, 248, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s2-code-line {
+      font-size: 30px;
+      line-height: 1.35;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .s2-kw { color: #c084fc; }
+    .s2-fn { color: #38bdf8; }
+    .s2-str { color: #34d399; }
+    .s2-metric {
+      margin-top: 12px;
+      font-size: 46px;
+      font-weight: 900;
+      color: #38bdf8;
     }
   </style>
 
   <div id="root" data-composition-id="scene-2" data-motion-blur="on" data-width="1920" data-height="1080">
     <div id="s2-wrap" class="s2-wrap">
-      <img id="s2-bg" class="s2-bg" src="assets/plate-2.jpg" alt="" />
+      <canvas id="s2-canvas" class="s2-canvas" width="1920" height="1080"></canvas>
       <div id="s2-scan" class="s2-scan"></div>
-      <div class="s2-hud">
-        <div id="s2-tag" class="s2-tag">01 // ENGINEERING</div>
-        <div id="s2-big" class="s2-big">CODE IN<br />SECONDS.</div>
-        <div id="s2-sub" class="s2-sub">Write, test, and ship at 10× velocity.</div>
+      <div class="s2-layout">
+        <div class="s2-hud">
+          <div id="s2-tag" class="s2-tag">01 // ENGINEERING</div>
+          <div id="s2-big" class="s2-big">CODE IN<br />SECONDS.</div>
+          <div id="s2-sub" class="s2-sub">Write, test, and ship at 10× velocity.</div>
+        </div>
+        <div id="s2-term" class="s2-term">
+          <div id="s2-l1" class="s2-code-line"><span class="s2-kw">const</span> app = <span class="s2-fn">ai.architect</span>();</div>
+          <div id="s2-l2" class="s2-code-line"><span class="s2-kw">await</span> app.<span class="s2-fn">generateTests</span>();</div>
+          <div id="s2-l3" class="s2-code-line"><span class="s2-kw">await</span> app.<span class="s2-fn">deploy</span>(<span class="s2-str">"prod"</span>);</div>
+          <div id="s2-metric" class="s2-metric">10× FASTER</div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const canvas = document.getElementById("s2-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawGrid(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      const horizon = 540;
+      ctx.strokeStyle = "rgba(56,189,248,0.22)";
+      ctx.lineWidth = 1.5;
+
+      // Perspective vertical rays
+      for (let i = -12; i <= 12; i++) {
+        ctx.beginPath();
+        ctx.moveTo(960 + i * 36, horizon);
+        ctx.lineTo(960 + i * 240, 1080);
+        ctx.stroke();
+      }
+      // Scrolling horizontal depth lines
+      for (let r = 0; r < 14; r++) {
+        const p = ((r / 14) + t * 0.65) % 1;
+        const y = horizon + Math.pow(p, 2.2) * 540;
+        ctx.strokeStyle = `rgba(129,140,248,${(p * 0.4).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1920, y);
+        ctx.stroke();
+      }
+    }
+
+    const tl = gsap.timeline({
+      paused: true,
+      onUpdate() {
+        drawGrid(this.time());
+      }
+    });
 
     tl.fromTo("#s2-wrap", { x: 1920, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0)
-      .fromTo("#s2-bg", { scale: 1.15 }, { scale: 1.03, duration: 2.9, ease: "power2.out" }, 0)
       .fromTo("#s2-scan", { y: -20 }, { y: 1100, duration: 1.4, ease: "power1.inOut" }, 0.2)
       .fromTo("#s2-tag", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.18)
       .fromTo("#s2-big", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power4.out" }, 0.28)
       .fromTo("#s2-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0.65)
+      .fromTo("#s2-term", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.3)" }, 0.35)
+      .fromTo("#s2-l1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 0.65)
+      .fromTo("#s2-l2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 0.95)
+      .fromTo("#s2-l3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 1.25)
+      .fromTo("#s2-metric", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.65)
       .fromTo("#s2-wrap", { scale: 1, opacity: 1 }, { scale: 2.2, opacity: 0, duration: 0.32, ease: "power4.in", immediateRender: false }, 2.98);
 
+    drawGrid(0);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-2"] = tl;
   </script>

@@ -3,7 +3,7 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #03050a;
+      background: #030612;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
@@ -16,7 +16,7 @@
     }
     .s4-left {
       position: relative;
-      background: #070b18;
+      background: radial-gradient(circle at 30% 50%, #0e1d42 0%, #050814 80%);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -25,18 +25,17 @@
     }
     .s4-right {
       position: relative;
+      background: radial-gradient(circle at 60% 50%, #1c1342 0%, #040712 80%);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .s4-bg {
+    .s4-canvas {
       position: absolute;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
-      object-fit: cover;
-      filter: brightness(0.5) contrast(1.2);
+      inset: 0;
+      width: 960px;
+      height: 1080px;
     }
     .s4-kicker {
       font-size: 30px;
@@ -50,6 +49,20 @@
       font-weight: 900;
       line-height: 0.98;
       letter-spacing: -0.04em;
+    }
+    .s4-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 70px;
+      margin-top: 36px;
+    }
+    .s4-bar {
+      width: 14px;
+      height: 70px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+      transform-origin: bottom center;
     }
     .s4-slot-box {
       position: relative;
@@ -74,9 +87,10 @@
       <div class="s4-left">
         <div class="s4-kicker">RAW IDEAS INTO</div>
         <div class="s4-title">REALITY.</div>
+        <div id="s4-eq" class="s4-eq"></div>
       </div>
       <div class="s4-right">
-        <img id="s4-bg" class="s4-bg" src="assets/plate-2.jpg" alt="" />
+        <canvas id="s4-canvas" class="s4-canvas" width="960" height="1080"></canvas>
         <div class="s4-slot-box">
           <div id="s4-v1" class="s4-verb">SOFTWARE</div>
           <div id="s4-v2" class="s4-verb">MEDICINE</div>
@@ -88,10 +102,43 @@
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const eq = document.getElementById("s4-eq");
+    const bars = Array.from({ length: 16 }, (_, i) => {
+      const b = document.createElement("div");
+      b.className = "s4-bar";
+      eq.appendChild(b);
+      return b;
+    });
+
+    const canvas = document.getElementById("s4-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawMatrix(t) {
+      ctx.clearRect(0, 0, 960, 1080);
+      const offset = (t * 140) % 60;
+      for (let x = 30; x < 960; x += 60) {
+        for (let y = -60 + offset; y < 1080; y += 60) {
+          const pulse = 0.25 + 0.35 * Math.sin(t * 4 + x * 0.01 + y * 0.01);
+          ctx.fillStyle = `rgba(129,140,248,${pulse.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      for (let i = 0; i < bars.length; i++) {
+        const s = 0.2 + 0.8 * Math.abs(Math.sin(t * 7.5 + i * 0.55));
+        bars[i].style.transform = `scaleY(${s.toFixed(3)})`;
+      }
+    }
+
+    const tl = gsap.timeline({
+      paused: true,
+      onUpdate() {
+        drawMatrix(this.time());
+      }
+    });
 
     tl.fromTo("#s4-wrap", { y: 1080, filter: "blur(14px)" }, { y: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0)
-      .fromTo("#s4-bg", { scale: 1.05 }, { scale: 1.18, duration: 3.3, ease: "none" }, 0)
       .fromTo("#s4-v1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, 0.3)
       .fromTo("#s4-v1", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.14, ease: "power3.in", immediateRender: false }, 0.95)
       .fromTo("#s4-v2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, 0.98)
@@ -101,6 +148,7 @@
       .fromTo("#s4-v4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(1.4)" }, 2.38)
       .fromTo("#s4-wrap", { scale: 1, opacity: 1 }, { scale: 2.1, opacity: 0, duration: 0.3, ease: "power4.in", immediateRender: false }, 3.3);
 
+    drawMatrix(0);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-4"] = tl;
   </script>
