@@ -52,8 +52,14 @@
     .s1-cyan {
       color: #38bdf8;
     }
+    .s1-copilot-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .s1-copilot {
-      font-size: 128px;
+      font-size: 132px;
       font-weight: 900;
       letter-spacing: -0.04em;
       text-transform: uppercase;
@@ -61,6 +67,18 @@
       -webkit-background-clip: text;
       color: transparent;
       text-shadow: 0 14px 48px rgba(56, 189, 248, 0.35);
+    }
+    .s1-shock {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 220px;
+      height: 220px;
+      margin-left: -110px;
+      margin-top: -110px;
+      border-radius: 999px;
+      border: 6px solid rgba(56, 189, 248, 0.85);
+      pointer-events: none;
     }
   </style>
 
@@ -75,6 +93,7 @@
         </div>
         <div id="s1-copilot" class="s1-copilot">YOUR CO-PILOT.</div>
       </div>
+      <div id="s1-shock" class="s1-shock"></div>
       <div id="s1-flash" class="s1-flash"></div>
     </div>
   </div>
@@ -146,7 +165,8 @@
       .fromTo("#s1-w1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.12)
       .fromTo("#s1-w2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.24)
       .fromTo("#s1-w3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.38)
-      .fromTo("#s1-copilot", { scale: 1.35, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "back.out(1.4)" }, 1.45)
+      .fromTo("#s1-copilot", { scale: 1.45, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.6)" }, 1.4)
+      .fromTo("#s1-shock", { scale: 0.2, opacity: 0.9 }, { scale: 6.5, opacity: 0, duration: 0.65, ease: "power3.out" }, 1.4)
       .fromTo("#s1-wrap", { x: 0, filter: "blur(0px)" }, { x: -1920, filter: "blur(14px)", duration: 0.28, ease: "power4.in", immediateRender: false }, 3.22);
 
     drawWarp(0);

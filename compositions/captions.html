@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 64px;
+      display: flex;
+      justify-content: center;
+    }
+    .cap-pill {
+      position: absolute;
+      bottom: 0;
+      padding: 14px 34px;
+      border-radius: 16px;
+      background: rgba(3, 6, 18, 0.84);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .cap-hi {
+      color: #38bdf8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap-wrap">
+      <div id="cap-1" class="cap-pill">AI isn’t just a tool anymore — <span class="cap-hi">it’s your co-pilot.</span></div>
+      <div id="cap-2" class="cap-pill">Writing code in <span class="cap-hi">seconds.</span></div>
+      <div id="cap-3" class="cap-pill">Unlocking new cures in <span class="cap-hi">days.</span></div>
+      <div id="cap-4" class="cap-pill">Turning raw ideas into <span class="cap-hi">reality</span></div>
+      <div id="cap-5" class="cap-pill">at <span class="cap-hi">planetary scale.</span></div>
+      <div id="cap-6" class="cap-pill">AI won’t replace us. <span class="cap-hi">The future is what we build together.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#cap-1", 0.35, 3.35],
+      ["#cap-2", 3.55, 6.25],
+      ["#cap-3", 6.45, 9.55],
+      ["#cap-4", 9.75, 12.85],
+      ["#cap-5", 13.05, 15.15],
+      ["#cap-6", 15.35, 19.6]
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.fromTo(sel, { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, start)
+        .fromTo(sel, { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.12, ease: "power2.in", immediateRender: false }, end - 0.12);
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
