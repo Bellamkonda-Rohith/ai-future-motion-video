@@ -6,7 +6,7 @@
   "scripts": {
     "audio": "node scripts/generate-gemini-audio.mjs",
     "check": "npx hyperframes check --json",
-    "render": "npx hyperframes render --out out/ai-future-20s.mp4"
+    "render": "npx hyperframes render --output out/ai-future-20s.mp4"
   },
   "dependencies": {
     "@google/genai": "latest",

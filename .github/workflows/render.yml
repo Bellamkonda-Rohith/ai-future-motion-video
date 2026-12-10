@@ -40,7 +40,7 @@ jobs:
         run: npx --yes hyperframes check --json
 
       - name: Render 20s MP4 in cloud
-        run: npx --yes hyperframes render --out out/ai-future-20s.mp4
+        run: npx --yes hyperframes render --output out/ai-future-20s.mp4
 
       - name: Upload rendered MP4 artifact
         uses: actions/upload-artifact@v4
