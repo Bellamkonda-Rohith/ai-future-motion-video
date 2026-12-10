@@ -49,15 +49,28 @@ function extractFirstContent(interaction, type) {
   return null;
 }
 
+function withTimeout(promise, ms, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)
+    )
+  ]);
+}
+
 async function generateVoiceover(ai) {
-  const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash-tts",
-    input: `Speak with high energy, crisp cinematic trailer pacing (about 17-19 seconds total): ${SCRIPT}`,
-    response_modalities: ["audio"],
-    generation_config: {
-      speech_config: [{ voice: "Kore", language: "en-US" }]
-    }
-  });
+  const interaction = await withTimeout(
+    ai.interactions.create({
+      model: "gemini-3.8-flash-tts",
+      input: `Speak with high energy, crisp cinematic trailer pacing (about 17-19 seconds total): ${SCRIPT}`,
+      response_modalities: ["audio"],
+      generation_config: {
+        speech_config: [{ voice: "Kore", language: "en-US" }]
+      }
+    }),
+    35000,
+    "gemini-3.8-flash-tts"
+  );
 
   const audio = extractFirstContent(interaction, "audio");
   if (!audio) throw new Error("Gemini TTS returned no audio data");
@@ -72,12 +85,16 @@ async function generateVoiceover(ai) {
 async function generateMusic(ai) {
   const outPath = path.resolve("assets/music.wav");
   try {
-    const interaction = await ai.interactions.create({
-      model: "lyria-3.5",
-      input:
-        "Driving futuristic electronic synthwave pulse, deep sub bass, inspiring cinematic tech trailer music, 128 BPM, instrumental only, no vocals",
-      response_modalities: ["audio"]
-    });
+    const interaction = await withTimeout(
+      ai.interactions.create({
+        model: "lyria-3.5",
+        input:
+          "Driving futuristic electronic synthwave pulse, deep sub bass, inspiring cinematic tech trailer music, 128 BPM, instrumental only, no vocals",
+        response_modalities: ["audio"]
+      }),
+      30000,
+      "lyria-3.5"
+    );
     const audio = extractFirstContent(interaction, "audio");
     if (audio) {
       const raw = Buffer.from(audio.data, "base64");
@@ -122,40 +139,45 @@ async function generatePlates(ai) {
     "Cinematic 16:9 silhouette of a human creator standing before a radiant luminous AI light sphere with volumetric god rays, inspiring epic atmosphere, no text"
   ];
 
-  for (let i = 0; i < prompts.length; i++) {
-    const outPath = path.resolve(`assets/plate-${i + 1}.jpg`);
-    let saved = false;
-    for (const model of ["gemini-3.1-flash-image", "gemini-2.5-flash-image"]) {
-      try {
-        const interaction = await ai.interactions.create({
-          model,
-          input: prompts[i],
-          response_modalities: ["image"],
-          generation_config: {
-            image_config: { aspect_ratio: "16:9" }
+  await Promise.all(
+    prompts.map(async (prompt, i) => {
+      const outPath = path.resolve(`assets/plate-${i + 1}.jpg`);
+      let saved = false;
+      for (const model of ["gemini-3.1-flash-image", "gemini-2.5-flash-image"]) {
+        try {
+          const interaction = await withTimeout(
+            ai.interactions.create({
+              model,
+              input: prompt,
+              response_modalities: ["image"],
+              generation_config: {
+                image_config: { aspect_ratio: "16:9" }
+              }
+            }),
+            30000,
+            `${model} plate-${i + 1}`
+          );
+          const img = extractFirstContent(interaction, "image");
+          if (img) {
+            fs.writeFileSync(outPath, Buffer.from(img.data, "base64"));
+            console.log(`Wrote ${outPath} via ${model}`);
+            saved = true;
+            break;
           }
-        });
-        const img = extractFirstContent(interaction, "image");
-        if (img) {
-          fs.writeFileSync(outPath, Buffer.from(img.data, "base64"));
-          console.log(`Wrote ${outPath} via ${model}`);
-          saved = true;
-          break;
+        } catch (err) {
+          console.warn(`Plate ${i + 1} with ${model} failed:`, err.message);
         }
-      } catch (err) {
-        console.warn(`Plate ${i + 1} with ${model} failed:`, err.message);
       }
-    }
-    if (!saved) {
-      // Fallback gradient plate via FFmpeg if image quota is hit
-      const colors = ["#0c2d48", "#1a1446", "#2a123f", "#0b3b3c", "#1e1b4b"];
-      execSync(
-        `ffmpeg -y -f lavfi -i "color=c=${colors[i]}:s=1920x1080:d=1" -frames:v 1 "${outPath}"`,
-        { stdio: "inherit" }
-      );
-      console.log(`Wrote fallback ${outPath}`);
-    }
-  }
+      if (!saved) {
+        const colors = ["#0c2d48", "#1a1446", "#2a123f", "#0b3b3c", "#1e1b4b"];
+        execSync(
+          `ffmpeg -y -f lavfi -i "color=c=${colors[i]}:s=1920x1080:d=1" -frames:v 1 "${outPath}"`,
+          { stdio: "inherit" }
+        );
+        console.log(`Wrote fallback ${outPath}`);
+      }
+    })
+  );
 }
 
 async function main() {
