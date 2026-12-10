@@ -3,112 +3,109 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #f1e6d0;
-      color: #14213d;
+      background: #fafafa;
+      color: #09090b;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
-    .paper-bg {
+    .s2-grid {
       position: absolute;
       inset: 0;
-      background-color: #f1e6d0;
-      background-image: radial-gradient(rgba(20, 33, 61, 0.14) 2px, transparent 2px);
-      background-size: 24px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 44px;
-    }
-    .s2-head {
-      background: #14213d;
-      color: #fbf7ee;
-      padding: 20px 56px;
-      font-size: 72px;
-      font-weight: 900;
-      text-transform: uppercase;
-      clip-path: polygon(0% 3%, 22% 0%, 48% 4%, 76% 0%, 100% 4%, 99% 96%, 72% 100%, 42% 96%, 16% 100%, 1% 96%);
-    }
-    .s2-cards {
       display: grid;
-      grid-template-columns: repeat(3, 440px);
-      gap: 38px;
+      grid-template-columns: 1.05fr 0.95fr;
+      padding: 90px 110px 140px;
+      gap: 36px;
     }
-    .s2-card {
-      position: relative;
-      background: #fbf7ee;
-      border: 4px solid #14213d;
-      padding: 36px;
-      box-shadow: 10px 12px 0 #14213d;
+    .s2-hero {
+      background: #09090b;
+      color: #fafafa;
+      border-radius: 32px;
+      padding: 64px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
     }
-    .s2-num {
-      display: inline-block;
-      align-self: flex-start;
-      background: #f2c230;
-      color: #14213d;
-      padding: 6px 18px;
-      font-size: 28px;
-      font-weight: 900;
-    }
-    .s2-ctitle {
-      font-size: 46px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-    .s2-cdesc {
+    .s2-kicker {
       font-size: 30px;
-      font-weight: 600;
-      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #d9ff00;
     }
-    .s2-stamp {
-      background: #b8312a;
-      color: #fbf7ee;
-      border: 5px solid #14213d;
-      padding: 16px 48px;
+    .s2-10x {
+      font-size: 240px;
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.06em;
+      color: #d9ff00;
+    }
+    .s2-sub {
       font-size: 56px;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      box-shadow: 10px 10px 0 #14213d;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .s2-stack {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .s2-card {
+      border: 4px solid #09090b;
+      border-radius: 28px;
+      padding: 36px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafafa;
+    }
+    .s2-cname {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .s2-cbadge {
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fafafa;
+      font-size: 28px;
+      font-weight: 800;
     }
   </style>
 
-  <div id="root" data-composition-id="scene-2" data-width="1920" data-height="1080">
-    <div id="s2-stage" class="paper-bg">
-      <div id="s2-head" class="s2-head">WRITING CODE IN SECONDS</div>
-      <div class="s2-cards">
+  <div id="root" data-composition-id="scene-2" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="s2-grid" class="s2-grid">
+      <div id="s2-hero" class="s2-hero">
+        <div class="s2-kicker">01 // ENGINEERING</div>
+        <div id="s2-10x" class="s2-10x">10×</div>
+        <div class="s2-sub">CODE IN SECONDS.</div>
+      </div>
+      <div class="s2-stack">
         <div id="s2-c1" class="s2-card">
-          <div class="s2-num">STEP 01</div>
-          <div class="s2-ctitle">ARCHITECT</div>
-          <div class="s2-cdesc">Drafts full systems from plain ideas.</div>
+          <div class="s2-cname">WRITE</div>
+          <div class="s2-cbadge">0.2s</div>
         </div>
-        <div id="s2-c2" class="s2-card">
-          <div class="s2-num">STEP 02</div>
-          <div class="s2-ctitle">TEST</div>
-          <div class="s2-cdesc">Catches bugs before code even ships.</div>
+        <div id="s2-c2" class="s2-card" style="background: #d9ff00;">
+          <div class="s2-cname">TEST</div>
+          <div class="s2-cbadge" style="background: #09090b;">100%</div>
         </div>
         <div id="s2-c3" class="s2-card">
-          <div class="s2-num">STEP 03</div>
-          <div class="s2-ctitle">DEPLOY</div>
-          <div class="s2-cdesc">Launches updates in seconds, not weeks.</div>
+          <div class="s2-cname">SHIP</div>
+          <div class="s2-cbadge">LIVE</div>
         </div>
       </div>
-      <div id="s2-stamp" class="s2-stamp">10× VELOCITY</div>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#s2-stage", { x: 1920 }, { x: 0, duration: 0.28, ease: "steps(5)" }, 0)
-      .fromTo("#s2-head", { y: -80, opacity: 0 }, { y: 0, rotation: -1, opacity: 1, duration: 0.28, ease: "steps(4)" }, 0.22)
-      .fromTo("#s2-c1", { y: 120, rotation: -4, opacity: 0 }, { y: 0, rotation: -1.5, opacity: 1, duration: 0.25, ease: "steps(4)" }, 0.45)
-      .fromTo("#s2-c2", { y: 120, rotation: 4, opacity: 0 }, { y: 0, rotation: 1, opacity: 1, duration: 0.25, ease: "steps(4)" }, 0.72)
-      .fromTo("#s2-c3", { y: 120, rotation: -4, opacity: 0 }, { y: 0, rotation: -1.2, opacity: 1, duration: 0.25, ease: "steps(4)" }, 0.98)
-      .fromTo("#s2-stamp", { scale: 1.8, rotation: -12, opacity: 0 }, { scale: 1, rotation: -3, opacity: 1, duration: 0.25, ease: "steps(4)" }, 1.45)
-      .fromTo("#s2-stage", { y: 0 }, { y: -1080, duration: 0.28, ease: "steps(5)", immediateRender: false }, 3.02);
+    tl.fromTo("#s2-grid", { x: 1920 }, { x: 0, duration: 0.26, ease: "power4.out" }, 0)
+      .fromTo("#s2-10x", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.22)
+      .fromTo("#s2-c1", { x: 240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.3)
+      .fromTo("#s2-c2", { x: 240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.5)
+      .fromTo("#s2-c3", { x: 240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.7)
+      .fromTo("#s2-grid", { scale: 1, opacity: 1 }, { scale: 2.1, opacity: 0, duration: 0.28, ease: "power4.in", immediateRender: false }, 3.02);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-2"] = tl;

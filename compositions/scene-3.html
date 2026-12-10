@@ -3,103 +3,59 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #14213d;
-      color: #14213d;
+      background: #2563eb;
+      color: #fafafa;
       font-family: Inter, system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
-    .s3-desk {
+    .s3-wrap {
       position: absolute;
       inset: 0;
-      background-color: #14213d;
-      background-image: radial-gradient(rgba(241, 230, 208, 0.14) 2px, transparent 2px);
-      background-size: 26px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .s3-sheet {
-      width: 1500px;
-      height: 700px;
-      background: #fbf7ee;
-      border: 5px solid #14213d;
-      box-shadow: 18px 20px 0 #b8312a;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      padding: 64px;
-      gap: 48px;
-      align-items: center;
-    }
-    .s3-copy {
+      background: #2563eb;
       display: flex;
       flex-direction: column;
-      gap: 24px;
-    }
-    .s3-kicker {
-      align-self: flex-start;
-      background: #b8312a;
-      color: #fbf7ee;
-      padding: 8px 22px;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-    }
-    .s3-title {
-      font-size: 86px;
-      font-weight: 900;
-      line-height: 1.02;
-      text-transform: uppercase;
-    }
-    .s3-hi {
-      display: inline-block;
-      background: #f2c230;
-      padding: 4px 16px;
-    }
-    .s3-sub {
-      font-size: 34px;
-      font-weight: 700;
-      color: #334155;
-    }
-    .s3-cutout {
-      background: #f1e6d0;
-      border: 4px dashed #14213d;
-      height: 520px;
-      display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
+      text-align: center;
+      gap: 28px;
+      padding: 0 120px;
+    }
+    .s3-kicker {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #d9ff00;
+    }
+    .s3-big {
+      font-size: 146px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+    .s3-wave {
+      width: 1200px;
+      height: 140px;
     }
   </style>
 
-  <div id="root" data-composition-id="scene-3" data-width="1920" data-height="1080">
-    <div id="s3-desk" class="s3-desk">
-      <div id="s3-sheet" class="s3-sheet">
-        <div class="s3-copy">
-          <div id="s3-kicker" class="s3-kicker">BIOTECH &amp; MEDICINE</div>
-          <div id="s3-title" class="s3-title">
-            NEW CURES<br /><span id="s3-hi" class="s3-hi">IN DAYS.</span>
-          </div>
-          <div id="s3-sub" class="s3-sub">Protein folding &amp; drug discovery accelerated by years.</div>
-        </div>
-        <div class="s3-cutout">
-          <svg width="380" height="440" viewBox="0 0 380 440" fill="none">
-            <path d="M110 40 C260 110, 120 200, 270 270 C140 330, 240 380, 120 410" stroke="#14213d" stroke-width="12" stroke-linecap="round" />
-            <path d="M270 40 C120 110, 260 200, 110 270 C240 330, 140 380, 260 410" stroke="#b8312a" stroke-width="12" stroke-linecap="round" />
-            <circle id="s3-ring" cx="190" cy="220" r="155" stroke="#f2c230" stroke-width="10" stroke-dasharray="980" stroke-dashoffset="980" />
-          </svg>
-        </div>
-      </div>
+  <div id="root" data-composition-id="scene-3" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="s3-wrap" class="s3-wrap">
+      <div id="s3-kicker" class="s3-kicker">02 // BIOTECH &amp; MEDICINE</div>
+      <div id="s3-big" class="s3-big">NEW CURES<br />IN DAYS.</div>
+      <svg class="s3-wave" viewBox="0 0 1200 140" fill="none">
+        <path id="s3-pulse" d="M0 70 L280 70 L320 20 L360 125 L400 10 L440 130 L480 70 L760 70 L800 25 L840 120 L880 70 L1200 70" stroke="#d9ff00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1600" stroke-dashoffset="1600" />
+      </svg>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#s3-desk", { y: 1080 }, { y: 0, duration: 0.28, ease: "steps(5)" }, 0)
-      .fromTo("#s3-sheet", { rotation: -4, scale: 0.92 }, { rotation: 0.8, scale: 1, duration: 0.3, ease: "steps(4)" }, 0.15)
-      .fromTo("#s3-hi", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "steps(5)" }, 0.55)
-      .fromTo("#s3-ring", { strokeDashoffset: 980 }, { strokeDashoffset: 0, duration: 0.55, ease: "steps(8)" }, 0.85)
-      .fromTo("#s3-desk", { x: 0 }, { x: -1920, duration: 0.28, ease: "steps(5)", immediateRender: false }, 3.12);
+    tl.fromTo("#s3-wrap", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(85% at 50% 50%)", duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#s3-big", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power4.out" }, 0.2)
+      .fromTo("#s3-pulse", { strokeDashoffset: 1600 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.45)
+      .fromTo("#s3-wrap", { y: 0 }, { y: -1080, duration: 0.26, ease: "power4.in", immediateRender: false }, 3.14);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-3"] = tl;
