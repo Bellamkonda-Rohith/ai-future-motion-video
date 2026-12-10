@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #03050a;
+      color: #f8fafc;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    .s6-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s6-bg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      filter: brightness(0.62) contrast(1.15);
+    }
+    .s6-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(3, 5, 10, 0.1) 0%, rgba(3, 5, 10, 0.82) 85%);
+    }
+    .s6-hud {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 140px;
+      gap: 24px;
+    }
+    .s6-top {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #cbd5e1;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+    }
+    .s6-main {
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #f8fafc, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 14px 48px rgba(56, 189, 248, 0.25);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-6" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="s6-wrap" class="s6-wrap">
+      <img id="s6-bg" class="s6-bg" src="assets/plate-5.jpg" alt="" />
+      <div class="s6-vignette"></div>
+      <div class="s6-hud">
+        <div id="s6-top" class="s6-top">AI WON’T REPLACE US.</div>
+        <div id="s6-main" class="s6-main">IT’S WHAT WE BUILD<br />TOGETHER.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s6-wrap", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power3.out" }, 0)
+      .fromTo("#s6-bg", { scale: 1.0 }, { scale: 1.12, duration: 2.9, ease: "power1.out" }, 0)
+      .fromTo("#s6-top", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.15)
+      .fromTo("#s6-main", { scale: 1.18, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 0.72);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-6"] = tl;
+  </script>
+</template>

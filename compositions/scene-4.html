@@ -3,128 +3,103 @@
     #root {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, #15223d 0%, #05070e 72%);
+      background: #03050a;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
     }
-    .s4-stage {
-      width: 1480px;
+    .s4-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .s4-left {
+      position: relative;
+      background: #070b18;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 38px;
+      justify-content: center;
+      padding: 0 100px;
+      border-right: 4px solid #38bdf8;
     }
-    .s4-emblem {
+    .s4-right {
       position: relative;
-      width: 420px;
-      height: 168px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .s4-circle {
+    .s4-bg {
       position: absolute;
-      width: 156px;
-      height: 156px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      filter: brightness(0.5) contrast(1.2);
+    }
+    .s4-kicker {
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-    .s4-human {
-      border: 3px solid #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      color: #e0f2fe;
-    }
-    .s4-ai {
-      border: 3px solid #a78bfa;
-      background: rgba(167, 139, 250, 0.14);
-      color: #ede9fe;
+      letter-spacing: 0.2em;
+      color: #38bdf8;
+      margin-bottom: 16px;
     }
     .s4-title {
-      font-size: 88px;
-      font-weight: 800;
-      line-height: 1.08;
+      font-size: 108px;
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+    .s4-slot-box {
+      position: relative;
+      width: 680px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s4-verb {
+      position: absolute;
+      font-size: 112px;
+      font-weight: 900;
       letter-spacing: -0.03em;
-      max-width: 1320px;
-    }
-    .s4-accent {
-      background: linear-gradient(90deg, #38bdf8, #c084fc);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .s4-sub {
-      font-size: 34px;
-      font-weight: 500;
-      color: #94a3b8;
+      color: #f8fafc;
+      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.9);
     }
   </style>
 
-  <div id="root" data-composition-id="scene-4" data-width="1920" data-height="1080">
-    <div id="s4-stage" class="s4-stage">
-      <div class="s4-emblem">
-        <div id="s4-human" class="s4-circle s4-human">HUMAN</div>
-        <div id="s4-ai" class="s4-circle s4-ai">AI</div>
+  <div id="root" data-composition-id="scene-4" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="s4-wrap" class="s4-wrap">
+      <div class="s4-left">
+        <div class="s4-kicker">RAW IDEAS INTO</div>
+        <div class="s4-title">REALITY.</div>
       </div>
-
-      <h2 id="s4-title" class="s4-title">
-        Not AI Replacing Us.<br />
-        <span class="s4-accent">What We Build Together.</span>
-      </h2>
-
-      <p id="s4-sub" class="s4-sub">
-        Human imagination × machine intelligence.
-      </p>
+      <div class="s4-right">
+        <img id="s4-bg" class="s4-bg" src="assets/plate-2.jpg" alt="" />
+        <div class="s4-slot-box">
+          <div id="s4-v1" class="s4-verb">SOFTWARE</div>
+          <div id="s4-v2" class="s4-verb">MEDICINE</div>
+          <div id="s4-v3" class="s4-verb">DESIGN</div>
+          <div id="s4-v4" class="s4-verb" style="color: #38bdf8;">SCIENCE</div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo(
-      "#s4-stage",
-      { x: 900, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" },
-      0
-    )
-      .fromTo(
-        "#s4-human",
-        { x: -200, opacity: 0 },
-        { x: -96, opacity: 1, duration: 0.8, ease: "power3.out" },
-        0.35
-      )
-      .fromTo(
-        "#s4-ai",
-        { x: 200, opacity: 0 },
-        { x: 96, opacity: 1, duration: 0.8, ease: "power3.out" },
-        0.35
-      )
-      .fromTo(
-        "#s4-title",
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: "power4.out" },
-        0.85
-      )
-      .fromTo(
-        "#s4-sub",
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
-        1.45
-      )
-      .fromTo(
-        "#s4-stage",
-        { scale: 1 },
-        { scale: 1.03, duration: 2.2, ease: "power1.out", immediateRender: false },
-        2.0
-      );
+    tl.fromTo("#s4-wrap", { y: 1080, filter: "blur(14px)" }, { y: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0)
+      .fromTo("#s4-bg", { scale: 1.05 }, { scale: 1.18, duration: 3.3, ease: "none" }, 0)
+      .fromTo("#s4-v1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, 0.3)
+      .fromTo("#s4-v1", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.14, ease: "power3.in", immediateRender: false }, 0.95)
+      .fromTo("#s4-v2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, 0.98)
+      .fromTo("#s4-v2", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.14, ease: "power3.in", immediateRender: false }, 1.65)
+      .fromTo("#s4-v3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, 1.68)
+      .fromTo("#s4-v3", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.14, ease: "power3.in", immediateRender: false }, 2.35)
+      .fromTo("#s4-v4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(1.4)" }, 2.38)
+      .fromTo("#s4-wrap", { scale: 1, opacity: 1 }, { scale: 2.1, opacity: 0, duration: 0.3, ease: "power4.in", immediateRender: false }, 3.3);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-4"] = tl;

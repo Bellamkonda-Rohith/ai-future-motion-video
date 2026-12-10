@@ -3,129 +3,73 @@
     #root {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 25% 30%, #13203d 0%, #05070e 72%);
+      background: #03050a;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
     }
-    .s2-stage {
-      width: 1520px;
+    .s2-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      filter: brightness(0.55) contrast(1.2);
+    }
+    .s2-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, transparent);
+      box-shadow: 0 0 36px #38bdf8;
+    }
+    .s2-hud {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
-      gap: 48px;
-    }
-    .s2-header {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .s2-eyebrow {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #38bdf8;
-    }
-    .s2-title {
-      font-size: 76px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
-    }
-    .s2-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-    .s2-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 24px;
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0 150px;
       gap: 16px;
     }
-    .s2-badge {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #a78bfa;
+    .s2-tag {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #38bdf8;
       text-transform: uppercase;
     }
-    .s2-card-title {
+    .s2-big {
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.9);
+    }
+    .s2-sub {
       font-size: 40px;
-      font-weight: 700;
-    }
-    .s2-card-desc {
-      font-size: 28px;
-      line-height: 1.4;
-      color: #94a3b8;
-    }
-    .s2-meter-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .s2-meter-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 28px;
       font-weight: 600;
       color: #cbd5e1;
-    }
-    .s2-meter-track {
-      width: 100%;
-      height: 14px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
-      overflow: hidden;
-    }
-    .s2-meter-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      transform-origin: left center;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
     }
   </style>
 
-  <div id="root" data-composition-id="scene-2" data-width="1920" data-height="1080">
-    <div id="s2-stage" class="s2-stage">
-      <div id="s2-header" class="s2-header">
-        <div class="s2-eyebrow">WORK &amp; CREATION</div>
-        <h2 class="s2-title">From Ideas to Reality in Seconds</h2>
-      </div>
-
-      <div class="s2-cards">
-        <div id="s2-c1" class="s2-card">
-          <div class="s2-badge">01 / ENGINEERING</div>
-          <div class="s2-card-title">Software</div>
-          <div class="s2-card-desc">Write, test, and ship full systems at 10× speed.</div>
-        </div>
-        <div id="s2-c2" class="s2-card">
-          <div class="s2-badge">02 / HEALTHCARE</div>
-          <div class="s2-card-title">Medicine</div>
-          <div class="s2-card-desc">Faster diagnostics and targeted drug discovery.</div>
-        </div>
-        <div id="s2-c3" class="s2-card">
-          <div class="s2-badge">03 / CREATIVITY</div>
-          <div class="s2-card-title">Design &amp; Media</div>
-          <div class="s2-card-desc">Instant prototyping for video, 3D, and art.</div>
-        </div>
-      </div>
-
-      <div class="s2-meter-wrap">
-        <div class="s2-meter-label">
-          <span>Idea-to-Execution Velocity</span>
-          <span>10× Acceleration</span>
-        </div>
-        <div class="s2-meter-track">
-          <div id="s2-bar" class="s2-meter-fill"></div>
-        </div>
+  <div id="root" data-composition-id="scene-2" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="s2-wrap" class="s2-wrap">
+      <img id="s2-bg" class="s2-bg" src="assets/plate-2.jpg" alt="" />
+      <div id="s2-scan" class="s2-scan"></div>
+      <div class="s2-hud">
+        <div id="s2-tag" class="s2-tag">01 // ENGINEERING</div>
+        <div id="s2-big" class="s2-big">CODE IN<br />SECONDS.</div>
+        <div id="s2-sub" class="s2-sub">Write, test, and ship at 10× velocity.</div>
       </div>
     </div>
   </div>
@@ -133,42 +77,13 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo(
-      "#s2-stage",
-      { x: 900, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" },
-      0
-    )
-      .fromTo(
-        "#s2-c1",
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.35
-      )
-      .fromTo(
-        "#s2-c2",
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.65
-      )
-      .fromTo(
-        "#s2-c3",
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.95
-      )
-      .fromTo(
-        "#s2-bar",
-        { scaleX: 0.05 },
-        { scaleX: 1, duration: 2.2, ease: "power2.out" },
-        1.1
-      )
-      .fromTo(
-        "#s2-stage",
-        { x: 0, opacity: 1 },
-        { x: -1200, opacity: 0, duration: 0.45, ease: "power4.in", immediateRender: false },
-        4.55
-      );
+    tl.fromTo("#s2-wrap", { x: 1920, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0)
+      .fromTo("#s2-bg", { scale: 1.15 }, { scale: 1.03, duration: 2.9, ease: "power2.out" }, 0)
+      .fromTo("#s2-scan", { y: -20 }, { y: 1100, duration: 1.4, ease: "power1.inOut" }, 0.2)
+      .fromTo("#s2-tag", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.18)
+      .fromTo("#s2-big", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power4.out" }, 0.28)
+      .fromTo("#s2-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0.65)
+      .fromTo("#s2-wrap", { scale: 1, opacity: 1 }, { scale: 2.2, opacity: 0, duration: 0.32, ease: "power4.in", immediateRender: false }, 2.98);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-2"] = tl;

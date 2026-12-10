@@ -3,134 +3,99 @@
     #root {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, #111b36 0%, #05070e 70%);
+      background: #03050a;
       color: #f8fafc;
       font-family: Inter, system-ui, -apple-system, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
     }
-    .s1-stage {
-      width: 1480px;
+    .s1-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s1-bg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      filter: brightness(0.68) contrast(1.15);
+    }
+    .s1-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(3, 5, 10, 0.15) 0%, rgba(3, 5, 10, 0.85) 85%);
+    }
+    .s1-flash {
+      position: absolute;
+      inset: 0;
+      background: #e0f2fe;
+      pointer-events: none;
+    }
+    .s1-content {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 32px;
-      position: relative;
-    }
-    .s1-orb-wrap {
-      width: 140px;
-      height: 140px;
-      position: relative;
-      display: flex;
-      align-items: center;
       justify-content: center;
+      text-align: center;
+      gap: 18px;
+      padding: 0 120px;
     }
-    .s1-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      border: 3px solid rgba(56, 189, 248, 0.75);
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.35);
-    }
-    .s1-core {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      box-shadow: 0 0 36px rgba(129, 140, 248, 0.8);
-    }
-    .s1-kicker {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.24em;
+    .s1-line1 {
+      font-size: 98px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
       text-transform: uppercase;
+      line-height: 1.02;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+    }
+    .s1-word {
+      display: inline-block;
+      margin: 0 12px;
+    }
+    .s1-cyan {
       color: #38bdf8;
     }
-    .s1-title {
-      font-size: 92px;
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      max-width: 1320px;
-    }
-    .s1-accent {
-      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    .s1-copilot {
+      font-size: 128px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
       -webkit-background-clip: text;
       color: transparent;
-    }
-    .s1-sub {
-      font-size: 38px;
-      font-weight: 500;
-      color: #94a3b8;
-      max-width: 980px;
+      text-shadow: 0 14px 48px rgba(56, 189, 248, 0.35);
     }
   </style>
 
-  <div id="root" data-composition-id="scene-1" data-width="1920" data-height="1080">
-    <div id="s1-stage" class="s1-stage">
-      <div class="s1-orb-wrap">
-        <div id="s1-ring" class="s1-ring"></div>
-        <div id="s1-core" class="s1-core"></div>
+  <div id="root" data-composition-id="scene-1" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="s1-wrap" class="s1-wrap">
+      <img id="s1-bg" class="s1-bg" src="assets/plate-1.jpg" alt="" />
+      <div class="s1-vignette"></div>
+      <div id="s1-content" class="s1-content">
+        <div class="s1-line1">
+          <span id="s1-w1" class="s1-word">NOT</span>
+          <span id="s1-w2" class="s1-word">JUST</span>
+          <span id="s1-w3" class="s1-word s1-cyan">A TOOL.</span>
+        </div>
+        <div id="s1-copilot" class="s1-copilot">YOUR CO-PILOT.</div>
       </div>
-      <div id="s1-kicker" class="s1-kicker">THE NEXT ERA</div>
-      <h1 id="s1-title" class="s1-title">
-        AI Is No Longer Just a Tool.<br />
-        <span class="s1-accent">It’s Your Co-Pilot.</span>
-      </h1>
-      <p id="s1-sub" class="s1-sub">
-        Reshaping how we build, learn, and solve the hardest problems.
-      </p>
+      <div id="s1-flash" class="s1-flash"></div>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo(
-      "#s1-core",
-      { scale: 0.2, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.55, ease: "power4.out" },
-      0
-    )
-      .fromTo(
-        "#s1-ring",
-        { scale: 0.4, opacity: 0 },
-        { scale: 1.15, opacity: 1, duration: 0.85, ease: "power3.out" },
-        0.1
-      )
-      .fromTo(
-        "#s1-kicker",
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-        0.25
-      )
-      .fromTo(
-        "#s1-title",
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, ease: "power4.out" },
-        0.45
-      )
-      .fromTo(
-        "#s1-sub",
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
-        0.95
-      )
-      .fromTo(
-        "#s1-ring",
-        { scale: 1.15 },
-        { scale: 1.35, duration: 2.8, ease: "power1.inOut", immediateRender: false },
-        1.1
-      )
-      .fromTo(
-        "#s1-stage",
-        { x: 0, opacity: 1 },
-        { x: -1200, opacity: 0, duration: 0.45, ease: "power4.in" },
-        4.55
-      );
+    tl.fromTo("#s1-flash", { opacity: 0.75 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, 0)
+      .fromTo("#s1-bg", { scale: 1.02, x: 0 }, { scale: 1.18, x: -30, duration: 3.3, ease: "power1.inOut" }, 0)
+      .fromTo("#s1-w1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.12)
+      .fromTo("#s1-w2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.24)
+      .fromTo("#s1-w3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.38)
+      .fromTo("#s1-copilot", { scale: 1.35, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "back.out(1.4)" }, 1.45)
+      .fromTo("#s1-wrap", { x: 0, filter: "blur(0px)" }, { x: -1920, filter: "blur(14px)", duration: 0.28, ease: "power4.in", immediateRender: false }, 3.22);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-1"] = tl;
